@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Каталог — TechLive</title>
+<link rel="stylesheet" href="./css/home.css">
+<link rel="stylesheet" href="./css/dop.css">
+<link rel="stylesheet" href="./css/dop2.css">
+<link rel="stylesheet" href="./css/bulma.min.css">
+<link rel="stylesheet" href="./css/adaptive.css">
+</head>
+<body>
+
+<!-- ==== HEADER ==== -->
+  <header class="header">
+    <div class="container header__container">
+      <div class="logo">TechLive</div>
+
+      <nav class="nav" id="navMenu">
+        <a href="./index.html">Главная</a>
+        <a href="./catalog.html">Каталог</a>
+        <a href="./akcii.html">Акции</a>
+        <a href="./contacts.html">Контакты</a>
+      </nav>
+
+      <!-- переключатели -->
+    <div class="controls">
+    <!-- Кнопки выбора времени суток -->
+    <div class="theme-buttons">
+        <button onclick="setManualTheme('morning')">Утро</button>
+        <button onclick="setManualTheme('day')">День</button>
+        <button onclick="setManualTheme('night')">Ночь</button>
+        <button onclick="enableAutoTheme()">Авто</button>
+    </div>
+
+    <!-- Выбор настроения -->
+    <select id="moodSelect" class="select">
+        <option value="calm">Умиротворённое</option>
+        <option value="energy">Энергичное</option>
+        <option value="mystic">Загадочное</option>
+    </select>
+</div>
+
+
+        <!-- бургер -->
+        <div class="burger" id="burgerBtn">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+
+<section class="filters">
+  <input type="text" class="search" placeholder="Найти товар...">
+  <select class="category">
+    <option value="all">Все категории</option>
+    <option value="phone">Смартфоны</option>
+    <option value="laptop">Ноутбуки</option>
+    <option value="tablet">Планшеты</option>
+  </select>
+  <select class="sort">
+    <option value="default">По популярности</option>
+    <option value="cheap">Сначала дешёвые</option>
+    <option value="expensive">Сначала дорогие</option>
+  </select>
+</section>
+
+<section class="catalog-grid">
+  <!-- Карточки товаров рендерятся JS -->
+</section>
+
+<footer class="footer">
+    <div class="container footer__container">
+        <div class="footer__col">
+            <h4>TechLive</h4>
+            <p>Онлайн-магазин техники нового поколения.</p>
+        </div>
+    </div>
+</footer>
+<script>
+const products = [
+  {id:1,name:"SmartX 12",category:"phone",price:29990,image:"https://avatars.mds.yandex.net/i?id=a23706c21e2bbfcd28a126e9448fea64d4d0cd1c-12539815-images-thumbs&n=13"},
+  {id:2,name:"AlphaBook Pro",category:"laptop",price:399990,image:"https://avatars.mds.yandex.net/i?id=a623a6edce2aa8286a4fdd5a225aae6e0b5d23c6-5483025-images-thumbs&n=13"},
+  {id:3,name:"TabOne S2",category:"tablet",price:89990,image:"https://avatars.mds.yandex.net/i?id=8dae9f314a77e0e58553dc6ce541a8e05f4a8495-5235433-images-thumbs&n=13"},
+  {id:4,name:"SmartX Lite",category:"phone",price:19990,image:"https://avatars.mds.yandex.net/i?id=5921f4795306e8e1013c6ca40a674bf1918113cc-4304126-images-thumbs&n=13"},
+  {id:5,name:"UltraBook Z",category:"laptop",price:459990,image:"https://avatars.mds.yandex.net/i?id=57a8370aacab52672546af8a6783630224a37394-4562647-images-thumbs&n=13"},
+  {id:6,name:"TabMax Pro",category:"tablet",price:129990,image:"https://avatars.mds.yandex.net/i?id=f59754a823948b707bb6c2c45cce07a904ab5fa1-12372806-images-thumbs&n=13"},
+  {id:7,name:"Iphone 17",category:"phone",price:100990,image:"https://techzone.by/wp-content/uploads/2025/09/9E61FB93-C08B-454B-8044-3CBBF8E02084-Picsart-AiImageEnhancer-2048x1413.jpeg"},
+  {id:8,name:"Iphone 15",category:"phone",price:70990,image:"https://wallegro.ru/pimg/a/original/116446/9a7d826c46709101bedc5dd9578e/Apple-iPhone-14-Plus-5G-256GB-Blue-Dual-SIM-Nowy-Wbudowana-pamiec-256-GB"},
+  {id:9,name:"MacBook pro",category:"laptop",price:659990,image:"https://avatars.mds.yandex.net/i?id=aa85df6dc980b8d75d3e442b6c61080014fe29b2-16607573-images-thumbs&n=13"},
+  {id:10,name:"MacBook lite",category:"laptop",price:559990,image:"https://avatars.mds.yandex.net/i?id=a4e74c511dd356e1463e003ecf0ebd04c956ec66-9214146-images-thumbs&n=13"}
+];
+
+const searchInput = document.querySelector(".search");
+const categorySelect = document.querySelector(".category");
+const sortSelect = document.querySelector(".sort");
+const grid = document.querySelector(".catalog-grid");
+
+function renderProducts(list){
+  grid.innerHTML = "";
+  list.forEach(p=>{
+    const card = document.createElement("div");
+    card.className="product";
+    card.innerHTML=`
+      <img src="${p.image}" alt="${p.name}">
+      <h3>${p.name}</h3>
+      <p class="price">${p.price.toLocaleString()} ₸</p>
+      <button class="btn">Купить</button>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function filterProducts(){
+  let result = products.filter(p =>
+    p.name.toLowerCase().includes(searchInput.value.toLowerCase())
+  );
+
+  if(categorySelect.value !== "all"){
+    result = result.filter(p => p.category===categorySelect.value);
+  }
+
+  if(sortSelect.value==="cheap") result.sort((a,b)=>a.price-b.price);
+  else if(sortSelect.value==="expensive") result.sort((a,b)=>b.price-a.price);
+
+  renderProducts(result);
+}
+
+searchInput.addEventListener("input",filterProducts);
+categorySelect.addEventListener("change",filterProducts);
+sortSelect.addEventListener("change",filterProducts);
+
+renderProducts(products);
+</script>
+<script src="./script.js"></script>
+<script src="./dop.js"></script>
+<script src="./adaptive.js"></script>
+</body>
+</html>

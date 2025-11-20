@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Акции</title>
+  <link rel="stylesheet" href="./css/bulma.min.css" />
+  <link rel="stylesheet" href="./css/home.css" />
+  <link rel="stylesheet" href="./css/dop.css" />
+  <link rel="stylesheet" href="./css/dop2.css" />
+  <link rel="stylesheet" href="./css/adaptive.css">
+</head>
+<body>
+  <!-- ==== HEADER ==== -->
+  <header class="header">
+    <div class="container header__container">
+      <div class="logo">TechLive</div>
+
+      <nav class="nav" id="navMenu">
+        <a href="./index.html">Главная</a>
+        <a href="./catalog.html">Каталог</a>
+        <a href="./akcii.html">Акции</a>
+        <a href="./contacts.html">Контакты</a>
+      </nav>
+
+      <!-- переключатели -->
+    <div class="controls">
+    <!-- Кнопки выбора времени суток -->
+    <div class="theme-buttons">
+        <button onclick="setManualTheme('morning')">Утро</button>
+        <button onclick="setManualTheme('day')">День</button>
+        <button onclick="setManualTheme('night')">Ночь</button>
+        <button onclick="enableAutoTheme()">Авто</button>
+    </div>
+
+    <!-- Выбор настроения -->
+    <select id="moodSelect" class="select">
+        <option value="calm">Умиротворённое</option>
+        <option value="energy">Энергичное</option>
+        <option value="mystic">Загадочное</option>
+    </select>
+</div>
+
+
+        <!-- бургер -->
+        <div class="burger" id="burgerBtn">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- Hero -->
+  <section class="hero is-small">
+    <div class="hero-body">
+      <div class="container has-text-centered">
+        <h1 class="title" style="color: rgb(0, 0, 0);">Специальные акции</h1>
+        <h2 class="subtitle" style="color: rgb(0, 0, 0);">Лучшие предложения на технику только сегодня!</h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- Список акций -->
+  <section class="section">
+    <div class="container">
+      <div class="columns is-multiline is-variable is-6">
+        <!-- Акция 1 -->
+        <div class="column is-one-third">
+          <div class="card">
+            <div class="card-image">
+              <figure class="image is-4by3">
+                <img src="https://avatars.mds.yandex.net/i?id=8ee8c649c5c3a6962fd33f380e5afadb0a562e9b-5333965-images-thumbs&n=13" alt="Скидка на ноутбуки">
+              </figure>
+            </div>
+            <div class="card-content">
+              <p class="title is-4">Скидка на ноутбуки</p>
+              <p class="subtitle is-6">До 20% на модели 2025 года</p>
+              <p>Купите новый ноутбук с мощным процессором и быстрой SSD памятью. Акция действует до конца месяца.</p>
+              <button class="button is-primary mt-3 select-promo" data-promo="Ноутбук" data-discount="20%">Узнать больше</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Акция 2 -->
+        <div class="column is-one-third">
+          <div class="card">
+            <div class="card-image">
+              <figure class="image is-4by3">
+                <img src="https://avatars.mds.yandex.net/i?id=ae9f4c81b02b0f31f0669a703a2b50670a81b15a-4571341-images-thumbs&n=13" alt="Скидка на смартфоны">
+              </figure>
+            </div>
+            <div class="card-content">
+              <p class="title is-4">Смартфоны со скидкой</p>
+              <p class="subtitle is-6">До 50% на новые модели</p>
+              <p>Выберите смартфон с отличной камерой и большим экраном. Ограниченное количество устройств!</p>
+              <button class="button is-primary mt-3 select-promo" data-promo="Смартфон" data-discount="15%">Узнать больше</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Акция 3 -->
+        <div class="column is-one-third">
+          <div class="card">
+            <div class="card-image">
+              <figure class="image is-4by3">
+                <img src="https://avatars.mds.yandex.net/i?id=762a2a6138f0fd77ee1c247a97d5b00fa65d7137-5232078-images-thumbs&n=13" alt="Скидка на аксессуары">
+              </figure>
+            </div>
+            <div class="card-content">
+              <p class="title is-4">Аксессуары</p>
+              <p class="subtitle is-6">Комплектующие и гаджеты со скидкой до 25%</p>
+              <p>Мышки, клавиатуры, наушники и другое. Поспешите — предложение ограничено!</p>
+              <button class="button is-primary mt-3 select-promo" data-promo="Аксессуары" data-discount="25%">Узнать больше</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Модалка для акции -->
+  <div id="promoModal" class="modal" aria-hidden="true">
+    <div class="modal-background"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="promoTitle">
+      <header class="modal-card-head">
+        <p id="promoTitle" class="modal-card-title">Детали акции</p>
+        <button class="delete" aria-label="close"></button>
+      </header>
+      <section class="modal-card-body">
+        <p id="promoDetails"></p>
+      </section>
+      <footer class="modal-card-foot">
+        <button class="button is-success" id="promoOk">Ок</button>
+      </footer>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer__container">
+      <div class="footer__col">
+        <h4 style="color: black;">TechLive</h4>
+        <p style="color: black;">Онлайн-магазин техники нового поколения.</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+    // Модалка акции
+    const promoBtns = document.querySelectorAll('.select-promo');
+    const promoModal = document.getElementById('promoModal');
+    const promoDetails = document.getElementById('promoDetails');
+    const promoOk = document.getElementById('promoOk');
+
+    promoBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const promo = btn.dataset.promo;
+        const discount = btn.dataset.discount;
+        promoDetails.textContent = `Акция на ${promo}: скидка ${discount}. Подробности на сайте магазина.`;
+        promoModal.classList.add('is-active');
+        promoModal.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    function closeModal(modal) {
+      modal.classList.remove('is-active');
+      modal.setAttribute('aria-hidden','true');
+    }
+
+    document.querySelectorAll('.delete, .modal-background, #promoOk').forEach(el => {
+      el.addEventListener('click', () => closeModal(promoModal));
+    });
+
+    // Бургер меню
+    document.addEventListener('DOMContentLoaded', () => {
+      const burger = document.querySelector('.navbar-burger');
+      const menu = document.getElementById('navbarBasicExample');
+      burger.addEventListener('click', () => {
+        burger.classList.toggle('is-active');
+        menu.classList.toggle('is-active');
+      });
+    });
+  </script>
+  <script src="./script.js"></script>
+  <script src="./dop.js"></script>
+  <script src="./adaptive.js"></script>
+</body>
+</html>

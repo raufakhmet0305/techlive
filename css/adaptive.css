@@ -1,0 +1,63 @@
+/* ==== HEADER ==== */
+.header__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+}
+
+.nav {
+  display: flex; /* по умолчанию на десктопе горизонтальное меню */
+  gap: 20px;
+}
+
+.burger {
+  display: none; /* скрываем бургер на десктопе */
+}
+
+/* ==== АДАПТИВ ==== */
+
+/* планшет */
+@media (max-width: 992px) {
+  .categories__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* мобильный */
+@media (max-width: 768px) {
+  .header__container {
+    flex-direction: row; /* оставляем горизонтально, чтобы логотип и бургер были на одной линии */
+    justify-content: space-between;
+  }
+
+  .nav {
+    display: none; /* скрываем меню */
+    flex-direction: column;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .nav.active {
+    display: flex;
+  }
+
+  .burger {
+    display: flex; /* показываем бургер только на мобильном */
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+  }
+
+  .categories__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+}

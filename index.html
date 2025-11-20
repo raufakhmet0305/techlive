@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechLive — онлайн магазин техники</title>
+  <link rel="stylesheet" href="./css/home.css">
+  <link rel="stylesheet" href="./css/dop.css">
+  <link rel="stylesheet" href="./css/dop2.css">
+  <link rel="stylesheet" href="./css/bulma.min.css">
+  <link rel="stylesheet" href="./css/adaptive.css">
+</head>
+<body data-theme="auto" data-mood="calm">
+
+  <!-- ==== HEADER ==== -->
+  <header class="header">
+    <div class="container header__container">
+      <div class="logo">TechLive</div>
+
+      <nav class="nav" id="navMenu">
+        <a href="./index.html">Главная</a>
+        <a href="./catalog.html">Каталог</a>
+        <a href="./akcii.html">Акции</a>
+        <a href="./contacts.html">Контакты</a>
+      </nav>
+
+      <!-- переключатели -->
+    <div class="controls">
+    <!-- Кнопки выбора времени суток -->
+    <div class="theme-buttons">
+        <button onclick="setManualTheme('morning')">Утро</button>
+        <button onclick="setManualTheme('day')">День</button>
+        <button onclick="setManualTheme('night')">Ночь</button>
+        <button onclick="enableAutoTheme()">Авто</button>
+    </div>
+
+    <!-- Выбор настроения -->
+    <select id="moodSelect" class="select">
+        <option value="calm">Умиротворённое</option>
+        <option value="energy">Энергичное</option>
+        <option value="mystic">Загадочное</option>
+    </select>
+</div>
+
+
+        <!-- бургер -->
+        <div class="burger" id="burgerBtn">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- ==== HERO ==== -->
+  <section class="hero">
+    <div class="container hero__content">
+      <h1>Техника, которая живёт с вами</h1>
+      <p class="hero__text">
+        Магазин, который меняет настроение и стиль вместе с вами —
+        утром светлый, днём яркий, вечером тёплый, ночью неоновый.
+      </p>
+      <a href="./catalog.html" class="btn big">Смотреть каталог</a>
+    </div>
+  </section>
+
+
+  <!-- ==== BLOCK 1 - категории ==== -->
+  <section class="categories">
+    <div class="container categories__grid">
+      <div class="category">
+        <img src="./img/phone.webp" alt="Телефоны">
+        <h3>Смартфоны</h3>
+      </div>
+      <div class="category">
+        <img src="./img/laptop.webp" alt="Ноутбуки">
+        <h3>Ноутбуки</h3>
+      </div>
+      <div class="category">
+        <img src="./img/tv.webp" alt="Телевизоры">
+        <h3>Телевизоры</h3>
+      </div>
+    </div>
+  </section>
+
+
+  
+  <!-- ==== FOOTER ==== -->
+  <footer class="footer">
+    <div class="container footer__container">
+      <div class="footer__col">
+        <h4>TechLive</h4>
+        <p>Онлайн-магазин техники нового поколения.</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <script src="./script.js"></script>
+  <script src="./dop.js"></script>
+  <script src="./adaptive.js"></script>
+</body>
+</html>
